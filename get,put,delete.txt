@@ -1,0 +1,64 @@
+
+ПРОДУКТЫ
+
+### 1. GET - Получить все продукты
+curl -X GET "http://localhost:8080/product/" \
+  -H "accept: application/json"
+
+### 2. GET - Получить продукт по ID
+curl -X GET "http://localhost:8080/product/{ID}" \
+  -H "accept: application/json"
+
+
+### 3. POST - Создать новый продукт
+curl -X POST "http://localhost:8080/product/new" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "НАЗВАНИЕ_ТОВАРА",
+    "description": "ОПИСАНИЕ_ТОВАРА",
+    "price": ЦЕНА,
+    "category": "КАТЕГОРИЯ",
+    "stock": КОЛИЧЕСТВО,
+    "images": ["ИЗОБРАЖЕНИЕ1.jpg", "ИЗОБРАЖЕНИЕ2.jpg"]
+  }'
+
+### 4. PUT - Обновить продукт по ID
+curl -X PUT "http://localhost:8080/product/edit/{ID}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "НОВОЕ_НАЗВАНИЕ",
+    "description": "НОВОЕ_ОПИСАНИЕ",
+    "price": НОВАЯ_ЦЕНА,
+    "category": "НОВАЯ_КАТЕГОРИЯ",
+    "stock": НОВОЕ_КОЛИЧЕСТВО,
+    "images": ["НОВОЕ_ИЗОБРАЖЕНИЕ1.jpg"]
+  }'
+
+
+### 5. DELETE - Удалить продукт по ID
+curl -X DELETE "http://localhost:8080/product/delete/{ID}" \
+  -H "accept: application/json"
+
+========================================================================
+
+ПОЛЬЗОВАТЕЛИ
+
+### 1. GET - Получить всех пользователей
+curl -X GET "http://localhost:8080/user/" \
+  -H "accept: application/json"
+
+### 2. POST - Регистрация нового пользователя
+curl -X POST "http://localhost:8080/user/signup" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "EMAIL@EXAMPLE.COM",
+    "password": "ПАРОЛЬ"
+  }'
+
+### 3. POST - Вход пользователя
+curl -X POST "http://localhost:8080/user/signin" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "EMAIL@EXAMPLE.COM",
+    "password": "ПАРОЛЬ"
+  }'
